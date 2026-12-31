@@ -1,0 +1,220 @@
+/* 1. Reset default browser styles*/
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+/* 2.Body Styling */
+
+body {
+  font-family:Arial,sans-serif;
+  background-color:#f4f7f6;
+  color:#333;
+  padding:30px 15px;
+
+}
+
+/* 3.Main container */
+
+.container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* 4.Header */
+
+header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+header h1{
+    color: #1b4332;
+    margin-bottom:10px;
+
+}
+header p{
+    color:#777
+}
+
+/* 5. Balance card*/
+
+.balance-card{
+    background-color:#2d6a4f;
+    color:white;
+    padding:30px;
+    border-radius:15px;
+    text-align: center;
+    margin-bottom:20px;
+}
+
+.balance-card h2{
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+.balance-card h1{
+    font-size:36px;
+}
+
+/* 6. Income and Expense card */
+
+.summary{
+    display:flex;
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.income-card,.expense-card{
+    flex: 1;
+    background-color:white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.income-card h2{
+    color:#2d9b63;
+    margin-top:12px;
+}
+
+.expense-card h2{
+    color:#e05252;
+    margin-top:12px;
+}
+
+/* 7.Transaction Form*/
+
+.transaction-form,.history{
+    background-color:white;
+    padding:25px;
+    border-radius: 12px;
+    margin-bottom:25px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.transaction-form h2, .history h2{
+    margin-bottom: 20px;
+    color:#1b4332;
+}
+
+/* 8. Form labels*/
+
+form label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+/* 9. Input and DropBox */
+
+form input,form select{
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+/* 10. Button */
+
+form button{
+    width:100%;
+    padding:14px;
+    background-color:#2d6a4f;
+    color:white;
+    border:none;
+    border-radius:7px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+form button:hover{
+    background-color:#1b4332;
+}
+
+/* 11. Transaction history*/
+
+#transactionList{
+    list-style: none;
+}
+
+#transactionList li{
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Mobile responsive design*/
+
+@media (max-width: 500px){
+    .summary{
+        flex-direction:column;
+    }
+    .balance-card h1{
+        font-size: 28px;
+    }
+}
+
+/*   */
+#transactionList li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap: 15px;
+    padding:15px;
+    border-bottom: 1px solid #eee;
+}
+
+.transaction-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-shrink: 0;
+}
+
+/*  Button colors*/
+
+.edit-btn{
+    background-color: #2d6a4f;
+    color:white;
+    padding: 8px 16px;
+    border: none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.delete-btn{
+    background-color:#e05252;
+    color:white;
+    padding: 8px 16px;
+    border:none;
+    border-radius: 6px;
+    cursor:pointer;
+
+}
+
+.edit-btn:hover{
+    background-color:#1b4332;
+}
+
+.delete-btn:hover {
+    background-color:#c03939
+}
+
+@media (max-width:500px){
+
+    #transactionList li{
+        flex-wrap: wrap;
+    }
+
+    .transaction-actions{
+        width:100%;
+        justify-content:flex-end;
+    }
+
+}
