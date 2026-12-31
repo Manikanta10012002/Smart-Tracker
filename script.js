@@ -183,9 +183,9 @@ function displayTransactions(){
 
         //listen for the delete button click
 
-        deleteButton.addEventListener("click",function(){
+       deleteButton.addEventListener("click", function() {
 
-             // Ask for confirmation
+    // Ask for confirmation
     const confirmDelete = confirm(
         "Are you sure you want to delete this transaction?"
     );
@@ -193,23 +193,25 @@ function displayTransactions(){
     // Stop if user clicks Cancel
     if (!confirmDelete) {
         return;
-    }g
+    }
 
-            //Remove selected transaction
-            transactions =transactions.filter(function(item){
-                return item.id !== transaction.id;
-            });
+    // Remove selected transaction
+    transactions = transactions.filter(function(item) {
+        return item.id !== transaction.id;
+    });
 
-            // Update LocalStorage
+    // Update LocalStorage
+    localStorage.setItem(
+        "transactions",
+        JSON.stringify(transactions)
+    );
 
-            localStorage.setItem('transactions',JSON.stringify(transactions));
+    // Update Transaction History
+    displayTransactions();
 
-            //Update Transaction History
-            displayTransactions();
-
-            //update balance
-            updateSummary();
-        })
+    // Update Balance
+    updateSummary();
+});
 
         const amountElement = document.createElement('span')
 
