@@ -162,8 +162,8 @@ form button:hover{
 
 /*   */
 #transactionList li{
-    display:flex;
-    justify-content:space-between;
+    display:grid;
+   grid-template-columns: minmax(0, 1fr) 160px 180px;
     align-items:center;
     gap: 15px;
     padding:15px;
@@ -217,4 +217,53 @@ form button:hover{
         justify-content:flex-end;
     }
 
+}
+
+#transactionList li small {
+    display:block;
+    color:#888;
+    font-size:13px;
+    margin-top: 6px;
+}
+
+.income-text{
+    color: #2d9b63;
+    font-weight: bold;
+}
+
+.expense-text{
+    color: #e05252;
+    font-weight:bold;
+}
+
+
+.income-text,
+.expense-text {
+    justify-self: center;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+.transaction-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+
+@media (max-width: 500px) {
+    #transactionList li {
+        grid-template-columns: 1fr;
+    }
+
+    .income-text,
+    .expense-text {
+        justify-self: start;
+    }
+
+    .transaction-actions {
+        justify-content: flex-start;
+    }
 }

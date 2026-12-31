@@ -61,7 +61,8 @@ transactionForm.addEventListener("submit", function(event){
         id:Date.now(),
         description:description,
         amount:amount,
-        type:type
+        type:type,
+        date:new Date().toLocaleString()
     }
 
     // Step 7: Add object to Array
@@ -106,9 +107,10 @@ function displayTransactions(){
 
         // create transaction description
 
-        const description = document.createElement('span')
+        const description = document.createElement('div')
 
-        description.textContent = `${transaction.description} -₹${transaction.amount.toFixed(2)} (${transaction.type})`;
+        description.innerHTML = `<strong>${transaction.description}</strong>
+    <small>${transaction.date || "Date unavailable"}</small>`;
      
         // create edit button
 
@@ -141,6 +143,11 @@ function displayTransactions(){
           const newType = prompt('Enter income or expense',transaction.type)
 
           if(newType === null) return;
+
+        //   const amountElement = document.createElement('span')
+
+        //   amountElement.textContent=`${transaction.type === 'income' ? '+':'-'} ₹${transaction.amount.toFixed(2)}`;
+        //   amountElement.className = transaction.type === 'income' ? "income-text" : "expense-text";
 
           //validate details
 
@@ -178,6 +185,16 @@ function displayTransactions(){
 
         deleteButton.addEventListener("click",function(){
 
+             // Ask for confirmation
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this transaction?"
+    );
+
+    // Stop if user clicks Cancel
+    if (!confirmDelete) {
+        return;
+    }g
+
             //Remove selected transaction
             transactions =transactions.filter(function(item){
                 return item.id !== transaction.id;
@@ -194,6 +211,11 @@ function displayTransactions(){
             updateSummary();
         })
 
+        const amountElement = document.createElement('span')
+
+          amountElement.textContent=`${transaction.type === 'income' ? '+':'-'} ₹${transaction.amount.toFixed(2)}`;
+          amountElement.className = transaction.type === 'income' ? "income-text" : "expense-text";
+
         // create a action container
 
         const actions = document.createElement('div')
@@ -208,6 +230,7 @@ function displayTransactions(){
         //Add description and action to  list
 
         li.appendChild(description)
+        li.appendChild(amountElement)
         li.appendChild(actions)
       
 
